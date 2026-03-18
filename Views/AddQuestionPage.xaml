@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:QuizMAUI.ViewModels"
+             x:Class="QuizMAUI.Views.AddQuestionPage"
+             x:DataType="vm:AddQuestionViewModel"
+             Title="{Binding PageTitle}"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="💾 Salvează"
+                     Command="{Binding SaveCommand}"
+                     Order="Primary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Textul intrebarii -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📝 Textul Întrebării *"
+                           Style="{StaticResource LabelSectionTitle}" />
+                    <Editor Text="{Binding QuestionText}"
+                            Placeholder="Scrie întrebarea aici... (min. 5 caractere)"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="80"
+                            FontSize="15"
+                            TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Variante de raspuns -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🔤 Variante de Răspuns *"
+                           Style="{StaticResource LabelSectionTitle}" />
+
+                    <!-- A -->
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="A"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding OptionA}"
+                               Placeholder="Varianta A..."
+                               FontSize="15"
+                               BackgroundColor="{StaticResource InputBackground}" />
+                    </Grid>
+
+                    <!-- B -->
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="B"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding OptionB}"
+                               Placeholder="Varianta B..."
+                               FontSize="15"
+                               BackgroundColor="{StaticResource InputBackground}" />
+                    </Grid>
+
+                    <!-- C -->
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="C"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding OptionC}"
+                               Placeholder="Varianta C..."
+                               FontSize="15"
+                               BackgroundColor="{StaticResource InputBackground}" />
+                    </Grid>
+
+                    <!-- D -->
+                    <Grid ColumnDefinitions="32,*" ColumnSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="D"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding OptionD}"
+                               Placeholder="Varianta D..."
+                               FontSize="15"
+                               BackgroundColor="{StaticResource InputBackground}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Raspuns corect + Categorie + Dificultate -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="⚙️ Configurare"
+                           Style="{StaticResource LabelSectionTitle}" />
+
+                    <!-- Raspuns corect -->
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12" RowDefinitions="Auto">
+                        <Label Grid.Column="0"
+                               Text="✅ Răspuns corect:"
+                               FontSize="14"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center" />
+                        <Picker Grid.Column="1"
+                                ItemsSource="{Binding CorrectOptions}"
+                                SelectedItem="{Binding SelectedCorrect}"
+                                FontSize="15"
+                                TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+
+                    <!-- Categorie -->
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="📚 Categorie:"
+                               FontSize="14"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center" />
+                        <Picker Grid.Column="1"
+                                ItemsSource="{Binding Categories}"
+                                SelectedItem="{Binding SelectedCategory}"
+                                FontSize="15"
+                                TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+
+                    <!-- Dificultate -->
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <Label Grid.Column="0"
+                               Text="⚡ Dificultate:"
+                               FontSize="14"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center" />
+                        <Picker Grid.Column="1"
+                                ItemsSource="{Binding Difficulties}"
+                                SelectedItem="{Binding SelectedDifficulty}"
+                                FontSize="15"
+                                TextColor="{StaticResource TextPrimary}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Butoane actiune -->
+            <Grid ColumnDefinitions="*,2*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="🗑️ Golește"
+                        Command="{Binding ClearCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Column="1"
+                        Text="💾  SALVEAZĂ"
+                        Command="{Binding SaveCommand}"
+                        Style="{StaticResource PrimaryButton}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

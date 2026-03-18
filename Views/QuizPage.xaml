@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:QuizMAUI.ViewModels"
+             x:Class="QuizMAUI.Views.QuizPage"
+             x:DataType="vm:QuizViewModel"
+             Title="Quiz"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding ConfirmExitCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ── HEADER CU PROGRES SI TIMER ── -->
+        <Frame Grid.Row="0"
+               BackgroundColor="{StaticResource Primary}"
+               CornerRadius="0" Padding="16,12" Margin="0">
+            <Grid ColumnDefinitions="*,Auto,*">
+
+                <Label Grid.Column="0"
+                       Text="{Binding ProgressText}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+
+                <!-- Timer circular vizual (ProgressBar) -->
+                <VerticalStackLayout Grid.Column="1"
+                                     HorizontalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="{Binding TimeLeft, StringFormat='⏱ {0}s'}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <ProgressBar Progress="{Binding TimerProgress}"
+                                 ProgressColor="White"
+                                 BackgroundColor="#1565C0"
+                                 WidthRequest="80"
+                                 HeightRequest="6" />
+                </VerticalStackLayout>
+
+                <Label Grid.Column="2"
+                       Text="{Binding CorrectAnswers, StringFormat='✅ {0} corecte'}"
+                       FontSize="14"
+                       TextColor="White"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center" />
+            </Grid>
+        </Frame>
+
+        <!-- ── QUIZ ACTIV ── -->
+        <ScrollView Grid.Row="1"
+                    IsVisible="{Binding IsQuizActive}">
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <!-- Card Intrebare -->
+                <Frame Style="{StaticResource CardFrame}" Padding="20">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="{Binding CurrentQuestion.CategoryEmoji, StringFormat='{0} {1}'}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding CurrentQuestion.DifficultyEmoji}"
+                                   FontSize="13" />
+                        </Grid>
+                        <Label Text="{Binding CurrentQuestion.QuestionText}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Variante Raspuns -->
+                <Button Text="{Binding CurrentQuestion.OptionA, StringFormat='A)  {0}'}"
+                        Command="{Binding AnswerACommand}"
+                        BackgroundColor="{Binding OptionAColor}"
+                        Style="{StaticResource AnswerButton}" />
+
+                <Button Text="{Binding CurrentQuestion.OptionB, StringFormat='B)  {0}'}"
+                        Command="{Binding AnswerBCommand}"
+                        BackgroundColor="{Binding OptionBColor}"
+                        Style="{StaticResource AnswerButton}" />
+
+                <Button Text="{Binding CurrentQuestion.OptionC, StringFormat='C)  {0}'}"
+                        Command="{Binding AnswerCCommand}"
+                        BackgroundColor="{Binding OptionCColor}"
+                        Style="{StaticResource AnswerButton}" />
+
+                <Button Text="{Binding CurrentQuestion.OptionD, StringFormat='D)  {0}'}"
+                        Command="{Binding AnswerDCommand}"
+                        BackgroundColor="{Binding OptionDColor}"
+                        Style="{StaticResource AnswerButton}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ── REZULTAT FINAL ── -->
+        <ScrollView Grid.Row="1"
+                    IsVisible="{Binding IsQuizFinished}">
+            <VerticalStackLayout Padding="24" Spacing="16" HorizontalOptions="Center">
+
+                <Label Text="{Binding ResultEmoji}"
+                       FontSize="72"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Quiz Terminat!"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalOptions="Center" />
+
+                <Frame Style="{StaticResource CardFrame}" Padding="24">
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Label Text="{Binding CorrectAnswers, StringFormat='{0}'}"
+                               FontSize="56"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               HorizontalOptions="Center" />
+                        <Label Text="{Binding IsQuizFinished, StringFormat='din {0} întrebări'}"
+                               FontSize="18"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                        <Label Text="{Binding FinalPercentage, StringFormat='{0}%'}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Accent}"
+                               HorizontalOptions="Center" />
+                        <ProgressBar Progress="{Binding FinalPercentage, Converter={StaticResource PercentToDouble}}"
+                                     ProgressColor="{StaticResource Accent}"
+                                     HeightRequest="10" />
+                        <Label Text="{Binding ResultMessage}"
+                               FontSize="16"
+                               FontAttributes="Italic"
+                               TextColor="{StaticResource TextPrimary}"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding TotalTimeText, StringFormat='⏱ Timp total: {0}'}"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Text="🔄  Joacă Din Nou"
+                        Command="{Binding PlayAgainCommand}"
+                        Style="{StaticResource PrimaryButton}" />
+
+                <Button Text="🏠  Meniu Principal"
+                        Command="{Binding GoHomeCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

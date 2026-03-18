@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:QuizMAUI.ViewModels"
+             x:Class="QuizMAUI.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Quiz Educațional"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Shell.TitleView>
+        <Label Text="📖 Quiz Educațional"
+               TextColor="White"
+               FontSize="18"
+               FontAttributes="Bold"
+               VerticalOptions="Center" />
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ── HEADER CARD ── -->
+            <Frame BackgroundColor="{StaticResource Primary}"
+                   CornerRadius="0"
+                   HasShadow="True"
+                   Padding="24,32,24,32"
+                   Margin="0">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Image Source="quiz_icon.png"
+                           HeightRequest="80"
+                           WidthRequest="80"
+                           HorizontalOptions="Center" />
+                    <Label Text="{Binding WelcomeMessage}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <Label Text="{Binding QuestionsCount, StringFormat='📚 {0} întrebări disponibile'}"
+                           FontSize="14"
+                           TextColor="#BBDEFB"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── CONTINUT ── -->
+            <VerticalStackLayout Padding="20,24" Spacing="16">
+
+                <!-- Selectare Categorie -->
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📚 Selectează Categoria"
+                               Style="{StaticResource LabelSectionTitle}" />
+                        <Picker ItemsSource="{Binding Categories}"
+                                SelectedItem="{Binding SelectedCategory}"
+                                Title="Alege categoria..."
+                                FontSize="16"
+                                TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Buton Start Quiz -->
+                <Button Text="🚀  PORNEȘTE QUIZ"
+                        Command="{Binding StartQuizCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        FontSize="18"
+                        HeightRequest="56" />
+
+                <!-- Separator -->
+                <BoxView HeightRequest="1"
+                         Color="{StaticResource Divider}"
+                         Margin="0,4" />
+
+                <!-- Butoane secundare -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="📝 Întrebări"
+                            Command="{Binding GoToManageCommand}"
+                            Style="{StaticResource SecondaryButton}" />
+                    <Button Grid.Column="1"
+                            Text="🏆 Clasament"
+                            Command="{Binding GoToScoreboardCommand}"
+                            Style="{StaticResource SecondaryButton}" />
+                </Grid>
+
+                <!-- Setari -->
+                <Button Text="⚙️  Setează Numele"
+                        Command="{Binding ShowSettingsCommand}"
+                        Style="{StaticResource OutlineButton}" />
+
+                <!-- Hint senzor -->
+                <Frame BackgroundColor="#FFF8E1"
+                       CornerRadius="10"
+                       Padding="14"
+                       BorderColor="#FFE082">
+                    <Label Text="💡 Sfat: Scutură telefonul pentru a porni un quiz aleatoriu!"
+                           FontSize="13"
+                           TextColor="#5D4037"
+                           HorizontalTextAlignment="Center" />
+                </Frame>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
